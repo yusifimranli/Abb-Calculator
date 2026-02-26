@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="src/input.css">
+    <link rel="stylesheet" href="style.css">
+    <title>Abb Calculator</title>
+</head>
+<body>
+    <main class="mt-32">
+    <h1 class="text-5xl font-medium text-center">İndi hesablayın</h1>
+    
+    <ul class="text-[#7A7D82] flex items-center justify-center gap-7 font-medium p-6">
+        <li class="active:bg-black p-2 rounded-xl active:text-white"><a href="index.htm">Kredit</a></li>
+        <li class="active:bg-black p-2 rounded-xl active:text-white"><a href="deposit.htm">Depozit</a></li>
+        <li class="active:bg-black p-2 rounded-xl active:text-white"><a href="avto.htm">Avtomobil krediti</a></li>
+        <li class="active:bg-black p-2 rounded-xl active:text-white"><a href="ipoteka.htm">İpoteka</a></li>
+    </ul>
+
+
+    <div class="flex justify-center items-center gap-20 mt-10">
+    <div class="w-[35%]">
+
+    <ul class="flex items-center gap-5 text-[#7A7D82] w-64 bg-[#0A0B0D0A] p-2 rounded-xl mb-10">
+        <li class="active:bg-white p-2 rounded-xl active:text-black"><a href="">Elektrik</a></li>
+        <li class="active:bg-white p-2 rounded-xl active:text-black" ><a href="hibrid.htm">Hibrid</a></li>
+        <li class="active:bg-white p-2 rounded-xl active:text-black" ><a href="diger.htm">Digər</a></li>
+    </ul>
+
+    <div class="flex justify-between"> 
+        <p class="text-[#7A7D82]">Avtomobilin qiyməti</p>
+        <p class="text-xl font-medium">50000 ₼</p>
+    </div>
+    <input class="w-full" type="range" min="300" max="500000" value="50000">
+    <div class="flex justify-between text-[#7A7D82]"> 
+        <p>300 ₼</p>
+        <p>500000 ₼</p>
+    </div>
+
+    <div class="py-10">
+    <div class="flex justify-between"> 
+        <p class="text-[#7A7D82]">İlkin ödəniş faizi</p>
+        <p class="text-xl font-medium">20 %</p>
+    </div>
+    <input class="w-full" type="range" min="10" max="90" value="20">
+    <div class="flex justify-between text-[#7A7D82]"> 
+        <p>10 %</p>
+        <p>90 %</p>
+    </div>
+    </div>
+
+    <div class="flex justify-between"> 
+        <p class="text-[#7A7D82]">Kredit müddəti</p>
+        <p class="text-xl font-medium">24 ay</p>
+    </div>
+    <input class="w-full" type="range" min="3" max="60" value="24">
+    <div class="flex justify-between text-[#7A7D82]"> 
+        <p>3 ay</p>
+        <p>60 ay</p>
+    </div>
+    </div>
+
+   
+    <div class="card bg-blue-600 border border-gray-200 shadow-md w-full max-w-sm rounded-2xl overflow-hidden mt-4">
+        <div class="p-6">
+            <div class="text-white text-center">
+                <p class=" mt-2 leading-relaxed p-4 text-xl">Aylıq kredit ödənişi</p>
+                <h3 class=" text-5xl font-semibold">1920.52 ₼</h3>
+            </div>
+            <div class="flex items-center  py-6">
+            <div>
+                <h2 class="text-[#FFFFFFB8]">Kredit məbləği</h2>
+                <h3 class="text-white text-2xl font-medium">40000 ₼</h3>
+                <h2 class="text-[#FFFFFFB8] py-2">Komissiya (0.5%, min 20 AZN)</h2>
+                <h3 class="text-white text-2xl font-medium">2000 ₼</h3>
+            </div>
+            <div>
+                <h2 class="text-[#FFFFFFB8]">İllik faiz dərəcəsi</h2>
+                <h3 class="text-white text-2xl font-medium">14 %</h3>
+                <h2 class="text-[#FFFFFFB8] py-2">Ümumi ödəniş</h2>
+                <h3 class="text-white text-2xl font-medium">46092.48 ₼</h3>
+            </div>
+            </div>
+            <button type="button" class=" w-full  mx-auto mt-6 px-5 py-4 rounded-md text-black bg-white text-sm font-medium tracking-wider border-none outline-none cursor-pointer">Davam et</button>
+
+        </div>
+    </div>
+
+ 
+    
+    </div>
+
+    </main>
+
+   
+</body>
+</html>

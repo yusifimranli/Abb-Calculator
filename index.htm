@@ -1,0 +1,564 @@
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+        <link rel="stylesheet" href="src/input.css">
+        <link rel="stylesheet" href="style.css">
+        <title>Abb Calculator</title>
+    </head>
+    <body>
+        <main class="mt-32">
+        <h1 class="text-5xl font-medium text-center">İndi hesablayın</h1>
+        
+        <div class="text-[#7A7D82] flex items-center justify-center gap-7 font-medium p-6">
+        <button onclick="deyis('kredit', this)" class="menu-btn secilmis-menu p-2 rounded-xl transition-all">Kredit</button>
+        <button onclick="deyis('deposit', this)" class="menu-btn p-2 rounded-xl transition-all">Depozit</button>
+        <button onclick="deyis('avto', this)" class="menu-btn p-2 rounded-xl transition-all">Avtomobil krediti</button>
+        <button onclick="deyis('ipoteka', this)" class="menu-btn p-2 rounded-xl transition-all">İpoteka</button>
+    </div>
+
+
+        <!-- kredit yeri -->
+        <div id="kredit-yeri">
+        <div class="flex justify-center items-start gap-20 mt-10">
+        <div class="w-[35%]">
+        <div class="flex justify-between"> 
+            <p class="text-[#7A7D82]">Məbləğ</p>
+            <p class="text-xl font-medium"><span id="amountvalue">10000</span>₼</p>
+        </div>
+        <input id="amount" oninput="hesabla()" class="w-full" type="range" min="300" max="50000" value="10000">
+        <div class="flex justify-between text-[#7A7D82]"> 
+            <p>300 ₼</p>
+            <p>50000 ₼</p>
+        </div>
+
+        <div class="py-10">
+        <div class="flex justify-between"> 
+            <p class="text-[#7A7D82]">Müddət</p>
+            <p class="text-xl font-medium"><span id="monthvalue">12</span>ay</p>
+        </div>
+        <input id="month" oninput="hesabla()" class="w-full" type="range" min="3" max="59" value="12">
+        <div class="flex justify-between text-[#7A7D82]"> 
+            <p>3 ay</p>
+            <p>59 ay</p>
+        </div>
+        </div>
+
+        <div class="flex justify-between"> 
+            <p class="text-[#7A7D82]">Faiz dərəcəsi</p>
+            <p class="text-xl font-medium"><span id="percentvalue">12</span>%</p>
+        </div>
+        <input id="percent" oninput="hesabla()" class="w-full" type="range" min="10.9" max="37.7" value="12">
+        <div class="flex justify-between text-[#7A7D82]"> 
+            <p>10.9 %</p>
+            <p>37.7 %</p>
+        </div>
+        </div>
+
+    
+        <div class="card bg-blue-600 border border-gray-200 shadow-md w-full max-w-sm rounded-2xl overflow-hidden mt-4">
+            <div class="p-6 text-center">
+                <div class="text-white">
+                    <p class=" mt-2 leading-relaxed p-4 text-xl">Aylıq kredit ödenişi</p>
+                    <h3 class=" text-5xl font-semibold"><span id="result">888.49 ₼</span></h3>
+                </div>
+                <button type="button" class=" w-[90%] mx-auto mt-6 px-5 py-2 rounded-md text-black bg-white text-sm font-medium tracking-wider border-none outline-none cursor-pointer">Davam et</button>
+            </div>
+        </div>
+        
+        </div>
+        </div>
+
+        <!-- deposit-yeri -->
+        <div id="deposit-yeri" style="display: none;">
+        <div id="azn-yeri" >
+        <div id="ay-yeri">
+        <div class="flex justify-center items-start gap-20 mt-10">
+        <div class="w-[35%]">
+
+        <div class="flex justify-between items-center">
+        <div class="px-2 w-32 py-2 rounded-xl flex flex-row items-center bg-[#0A0B0D14] text-[#7A7D82] gap-4 ">
+            <button onclick="deyis3('ay')" class="active:bg-white  active:text-black p-1">Hər ay</button>
+            <button onclick="deyis3('il')" class="active:bg-white  active:text-black">Hər il</button>
+        </div>
+        <div class="px-5 w-32 py-2 rounded-xl flex flex-row items-center bg-[#0A0B0D14] text-[#7A7D82] gap-4 ">
+            <button onclick="deyis2('azn')" class="active:bg-white  active:text-black p-1">AZE</button>
+            <button onclick="deyis2('usd')" class="active:bg-white  active:text-black">USD</button>
+        </div>
+        </div>
+
+        <div class="pt-16">
+        <div class="flex justify-between"> 
+            <p class="text-[#7A7D82]">Məbləğ</p>
+            <p class="text-xl font-medium"><span id="damountvalue">10000</span>₼</p>
+        </div>
+        <input id="damount" oninput="hesablaD()" class="w-full" type="range" min="300" max="50000" value="10000">
+        <div class="flex justify-between text-[#7A7D82]"> 
+            <p>300 ₼</p>
+            <p>50000 ₼</p>
+        </div>
+        </div>
+
+        <h1 class="text-[#FFFFFFB8]">İllik faiz dərəcəsi</h1>
+        <div class="flex items-center gap-4">
+        <button class="faiz-btn secilmis-faiz bg-[#0A0B0D14] flex items-center justify-center rounded-full w-10 h-10">3</button>
+        <button class="faiz-btn text-black bg-[#0A0B0D14] flex items-center justify-center rounded-full w-10 h-10">6</button>
+        <button class="faiz-btn text-black bg-[#0A0B0D14] flex items-center justify-center rounded-full w-10 h-10">12</button>
+        <button class="faiz-btn text-black bg-[#0A0B0D14] flex items-center justify-center rounded-full w-10 h-10">18</button>
+        <button class="faiz-btn text-black bg-[#0A0B0D14] flex items-center justify-center rounded-full w-10 h-10">24</button>
+        <button class="faiz-btn text-black bg-[#0A0B0D14] flex items-center justify-center rounded-full w-10 h-10">36</button>
+        </div>
+        </div>
+
+        <div class="card bg-blue-600 border border-gray-200 shadow-md w-full max-w-sm rounded-2xl overflow-hidden mt-4">
+            <div class="p-6 ">
+                <div class="text-white text-center">
+                    <p class=" mt-2 leading-relaxed p-4 text-xl">Ümumi qazanc</p>
+                    <h3 class=" text-5xl font-semibold"><span id="dresult">200.00 ₼</span></h3>
+                </div>
+                <div class="flex items-center gap-6 mt-10">
+                <div>
+                    <p class="text-[#FFFFFFB8]">Hər ay ödənilən faiz</p>
+                    <h3 class="text-3xl font-medium py-2 text-white"><span id="dresult1">66.67 ₼</span></h3>
+                </div>
+                <div>
+                    <p class="text-[#FFFFFFB8]">Faiz dərəcəsi</p>
+                    <h3 class="text-3xl font-medium py-2 text-white"><span id="d    result2">8 %</span></h3>
+                </div>
+                </div>
+            </div>
+        </div>
+        
+        </div>
+        </div>
+        </div>
+        
+
+        <div id="usd-yeri" style="display: none;">
+        <div class="flex justify-center items-start gap-20 mt-10">
+        <div class="w-[35%]">
+
+        <div class="flex justify-between items-center">
+        <div class="px-2 w-32 py-2 rounded-xl flex flex-row items-center bg-[#0A0B0D14] text-[#7A7D82] gap-4 ">
+            <button class="active:bg-white  active:text-black p-1">Hər ay</button>
+            <button class="active:bg-white  active:text-black">Hər il</button>
+        </div>
+        <div class="px-5 w-32 py-2 rounded-xl flex flex-row items-center bg-[#0A0B0D14] text-[#7A7D82] gap-4 ">
+            <button onclick="deyis2('azn')" class="active:bg-white  active:text-black p-1">AZE</button>
+            <button onclick="deyis2('usd')" class="active:bg-white  active:text-black">USD</button>
+        </div>
+        </div>
+
+        <div class="pt-16">
+        <div class="flex justify-between"> 
+            <p class="text-[#7A7D82]">Məbləğ</p>
+            <p class="text-xl font-medium"><span id="udamountvalue">10000</span>$</p>
+        </div>
+        <input id="udamount" oninput="hesablaUD()" class="w-full" type="range" min="300" max="50000" value="10000">
+        <div class="flex justify-between text-[#7A7D82]"> 
+            <p>300 $</p>
+            <p>50000 $</p>
+        </div>
+        </div>
+
+        <h1 class="text-[#FFFFFFB8]">İllik faiz dərəcəsi</h1>
+        <div class="flex items-center gap-4">
+        <button class="faiz-btn secilmis-faiz bg-[#0A0B0D14] flex items-center justify-center rounded-full w-10 h-10">3</button>
+        <button class="faiz-btn text-black bg-[#0A0B0D14] flex items-center justify-center rounded-full w-10 h-10">6</button>
+        <button class="faiz-btn text-black bg-[#0A0B0D14] flex items-center justify-center rounded-full w-10 h-10">12</button>
+        <button class="faiz-btn text-black bg-[#0A0B0D14] flex items-center justify-center rounded-full w-10 h-10">18</button>
+       
+        </div>
+        </div>
+
+        <div class="card bg-blue-600 border border-gray-200 shadow-md w-full max-w-sm rounded-2xl overflow-hidden mt-4">
+            <div class="p-6 ">
+                <div class="text-white text-center">
+                    <p class=" mt-2 leading-relaxed p-4 text-xl">Ümumi qazanc</p>
+                    <h3 class=" text-5xl font-semibold"><span id="udresult">50 00 $</span></h3>
+                </div>
+                <div class="flex items-center gap-6 mt-10">
+                <div>
+                    <p class="text-[#FFFFFFB8]">Hər ay ödənilən faiz</p>
+                    <h3 class="text-3xl font-medium py-2 text-white"><span id="udresult1">16.67 $</span></h3>
+                </div>
+                <div>
+                    <p class="text-[#FFFFFFB8]">Faiz dərəcəsi</p>
+                    <h3 class="text-3xl font-medium py-2 text-white"><span id="udresult2">2 %</span></h3>
+                </div>
+                </div>
+            </div>
+        </div>
+        </div>
+        </div>
+
+        <div id="il-yeri" style="display: none;">
+        <div class="flex justify-center items-start gap-20 mt-10">
+        <div class="w-[35%]">
+
+        <div class="flex justify-between items-center">
+        <div class="px-2 w-32 py-2 rounded-xl flex flex-row items-center bg-[#0A0B0D14] text-[#7A7D82] gap-4 ">
+            <button onclick="deyis3('ay')" class="active:bg-white  active:text-black p-1">Hər ay</button>
+            <button onclick="deyis3('il')" class="active:bg-white  active:text-black">Hər il</button>
+        </div>
+        <div class="px-5 w-32 py-2 rounded-xl flex flex-row items-center bg-[#0A0B0D14] text-[#7A7D82] gap-4 ">
+            <button onclick="deyis2('azn')" class="active:bg-white  active:text-black p-1">AZE</button>
+            <button onclick="deyis2('usd')" class="active:bg-white  active:text-black">USD</button>
+        </div>
+        </div>
+
+        <div class="pt-16">
+        <div class="flex justify-between"> 
+            <p class="text-[#7A7D82]">Məbləğ</p>
+            <p class="text-xl font-medium"><span id="damountvalue">10000</span>₼</p>
+        </div>
+        <input id="damount" oninput="hesablaD()" class="w-full" type="range" min="300" max="50000" value="10000">
+        <div class="flex justify-between text-[#7A7D82]"> 
+            <p>300 ₼</p>
+            <p>50000 ₼</p>
+        </div>
+        </div>
+
+        <h1 class="text-[#FFFFFFB8]">İllik faiz dərəcəsi</h1>
+        <div class="flex items-center gap-4">
+        <button class="faiz-btn secilmis-faiz bg-[#0A0B0D14] flex items-center justify-center rounded-full w-10 h-10">1</button>
+        <button class="faiz-btn bg-[#0A0B0D14] flex items-center justify-center rounded-full w-10 h-10">3</button>
+        <button class="faiz-btn text-black bg-[#0A0B0D14] flex items-center justify-center rounded-full w-10 h-10">6</button>
+        <button class="faiz-btn text-black bg-[#0A0B0D14] flex items-center justify-center rounded-full w-10 h-10">12</button>
+        <button class="faiz-btn text-black bg-[#0A0B0D14] flex items-center justify-center rounded-full w-10 h-10">18</button>
+        <button class="faiz-btn text-black bg-[#0A0B0D14] flex items-center justify-center rounded-full w-10 h-10">24</button>
+        <button class="faiz-btn text-black bg-[#0A0B0D14] flex items-center justify-center rounded-full w-10 h-10">36</button>
+        </div>
+        </div>
+
+        <div class="card bg-blue-600 border border-gray-200 shadow-md w-full max-w-sm rounded-2xl overflow-hidden mt-4">
+            <div class="p-6 ">
+                <div class="text-white text-center">
+                    <p class=" mt-2 leading-relaxed p-4 text-xl">Ümumi qazanc</p>
+                    <h3 class=" text-5xl font-semibold"><span id="dresult">200.00 ₼</span></h3>
+                </div>
+                <div class="flex items-center gap-6 mt-10">
+                <div>
+                    <p class="text-[#FFFFFFB8]">Hər ay ödənilən faiz</p>
+                    <h3 class="text-3xl font-medium py-2 text-white"><span id="dresult1">66.67 ₼</span></h3>
+                </div>
+                <div>
+                    <p class="text-[#FFFFFFB8]">Faiz dərəcəsi</p>
+                    <h3 class="text-3xl font-medium py-2 text-white"><span id="d    result2">8 %</span></h3>
+                </div>
+                </div>
+            </div>
+        </div>
+        
+        </div>
+        </div>
+        </div>
+
+
+
+        <!-- avto yerii -->
+
+        <div id="avto-yeri" style="display: none;">
+
+        <!--elektrik-yeri  -->
+        <div id="elektrik-yeri">
+        <div class="flex justify-center items-center gap-20 mt-10">
+        <div class="w-[35%]">
+
+        <ul class="flex items-center gap-5 text-[#7A7D82] w-64 bg-[#0A0B0D0A] p-2 rounded-xl mb-10">
+            <li onclick="deyis1('elektrik')" class="active:bg-white p-2 rounded-xl active:text-black">Elektrik</li>
+            <li onclick="deyis1('hibrid')" class="active:bg-white p-2 rounded-xl active:text-black" >Hibrid</li>
+            <li onclick="deyis1('diger')" class="active:bg-white p-2 rounded-xl active:text-black" >Digər</li>
+        </ul>
+
+        <div class="flex justify-between"> 
+            <p class="text-[#7A7D82]">Avtomobilin qiyməti</p>
+            <p class="text-xl font-medium"><span id="eamountvalue">50000 ₼</span></p>
+        </div>
+        <input id="eamount" oninput="hesablaE()" class="w-full" type="range" min="300" max="500000" value="50000">
+        <div class="flex justify-between text-[#7A7D82]"> 
+            <p>300 ₼</p>
+            <p>500000 ₼</p>
+        </div>
+
+        <div class="py-10">
+        <div class="flex justify-between"> 
+            <p class="text-[#7A7D82]">İlkin ödəniş faizi</p>
+            <p class="text-xl font-medium"><span id="epercentvalue">20 %</span></p>
+        </div>
+        <input id="epercent" oninput="hesablaE()" class="w-full" type="range" min="10" max="90" value="20">
+        <div class="flex justify-between text-[#7A7D82]"> 
+            <p>10 %</p>
+            <p>90 %</p>
+        </div>
+        </div>
+
+        <div class="flex justify-between"> 
+            <p class="text-[#7A7D82]">Kredit müddəti</p>
+            <p class="text-xl font-medium"><span id="emonthvalue">24 ay</span></p>
+        </div>
+        <input id="emonth" oninput="hesablaE()" class="w-full" type="range" min="3" max="60" value="24">
+        <div class="flex justify-between text-[#7A7D82]"> 
+            <p>3 ay</p>
+            <p>60 ay</p>
+        </div>
+         </div>
+       
+
+    
+        <div class="card bg-blue-600 border border-gray-200 shadow-md w-full max-w-sm rounded-2xl overflow-hidden mt-4">
+            <div class="p-6">
+                <div class="text-white text-center">
+                    <p class=" mt-2 leading-relaxed p-4 text-xl">Aylıq kredit ödənişi</p>
+                    <h3 class=" text-5xl font-semibold"><span id="eresult">1920.52 ₼</span></h3>
+                </div>
+                <div class="flex items-center  py-6">
+                <div>
+                    <h2 class="text-[#FFFFFFB8]"><span id="eresult">Kredit məbləği</span></h2>
+                    <h3 class="text-white text-2xl font-medium"><span id="eresult1">40000 ₼</span></h3>
+                    <h2 class="text-[#FFFFFFB8] py-2">Komissiya (0.5%, min 20 AZN)</h2>
+                    <h3 class="text-white text-2xl font-medium"><span id="eresult2">2000 ₼</span></h3>
+                </div>
+                <div>
+                    <h2 class="text-[#FFFFFFB8]">İllik faiz dərəcəsi</h2>
+                    <h3 class="text-white text-2xl font-medium"><span id="eresult3">14 %</span></h3>
+                    <h2 class="text-[#FFFFFFB8] py-2">Ümumi ödəniş</h2>
+                    <h3 class="text-white text-2xl font-medium"><span id="eresult4">46092.48 ₼</span></h3>
+                </div>
+                </div>
+                <button type="button" class=" w-full  mx-auto mt-6 px-5 py-4 rounded-md text-black bg-white text-sm font-medium tracking-wider border-none outline-none cursor-pointer">Davam et</button>
+
+            </div>
+        </div>
+       
+        </div>
+
+    
+        </div>
+       
+    
+        <!-- hibrid yeri -->
+        <div id="hibrid-yeri" style="display: none;">
+            <div class="flex justify-center items-center gap-20 mt-10">
+        <div class="w-[35%]">
+
+        <ul class="flex items-center gap-5 text-[#7A7D82] w-64 bg-[#0A0B0D0A] p-2 rounded-xl mb-10">
+            <li onclick="deyis1('elektrik')" class="active:bg-white p-2 rounded-xl active:text-black">Elektrik</li>
+            <li onclick="deyis1('hibrid')" class="active:bg-white p-2 rounded-xl active:text-black" >Hibrid</li>
+            <li onclick="deyis1('diger')" class="active:bg-white p-2 rounded-xl active:text-black" >Digər</li>
+        </ul>
+
+        <div class="flex justify-between"> 
+            <p class="text-[#7A7D82]">Avtomobilin qiyməti</p>
+            <p class="text-xl font-medium"><span id="hamountvalue">50000 ₼</span></p>
+        </div>
+        <input id="hamount" oninput="hesablaH()" class="w-full" type="range" min="300" max="500000" value="50000">
+        <div class="flex justify-between text-[#7A7D82]"> 
+            <p>300 ₼</p>
+            <p>500000 ₼</p>
+        </div>
+
+        <div class="py-10">
+        <div class="flex justify-between"> 
+            <p class="text-[#7A7D82]">İlkin ödəniş faizi</p>
+            <p class="text-xl font-medium"><span id="hpercentvalue">20 %</span></p>
+        </div>
+        <input id="hpercent" class="w-full" oninput="hesablaH()" type="range" min="20" max="90" value="20">
+        <div class="flex justify-between text-[#7A7D82]"> 
+            <p>20 %</p>
+            <p>90 %</p>
+        </div>
+        </div>
+
+        <div class="flex justify-between"> 
+            <p class="text-[#7A7D82]">Kredit müddəti</p>
+            <p class="text-xl font-medium"><span id="hmonthvalue">24 ay</span></p>
+        </div>
+        <input id="hmonth" class="w-full" oninput="hesablaH()" type="range" min="3" max="60" value="24">
+        <div class="flex justify-between text-[#7A7D82]"> 
+            <p>3 ay</p>
+            <p>60 ay</p>
+        </div>
+        </div>
+
+    
+        <div class="card bg-blue-600 border border-gray-200 shadow-md w-full max-w-sm rounded-2xl overflow-hidden mt-4">
+            <div class="p-6">
+                <div class="text-white text-center">
+                    <p class=" mt-2 leading-relaxed p-4 text-xl">Aylıq kredit ödənişi</p>
+                    <h3 class=" text-5xl font-semibold"><span id="hresult">1929.98 ₼</span></h3>
+                </div>
+                <div class="flex items-center  py-6">
+                <div>
+                    <h2 class="text-[#FFFFFFB8]">Kredit məbləği</h2>
+                    <h3 class="text-white text-2xl font-medium"><span id="hresult1">40000 ₼</span></h3>
+                    <h2 class="text-[#FFFFFFB8] py-2">Komissiya (0.5%, min 20 AZN)</h2>
+                    <h3 class="text-white text-2xl font-medium"><span id="hresult2">2000 ₼</span></h3>
+                </div>
+                <div>
+                    <h2 class="text-[#FFFFFFB8]">İllik faiz dərəcəsi</h2>
+                    <h3 class="text-white text-2xl font-medium"><span id="result3">14.5 %</span></h3>
+                    <h2 class="text-[#FFFFFFB8] py-2">Ümumi ödəniş</h2>
+                    <h3 class="text-white text-2xl font-medium"><span id="result4">46319.52 ₼</span></h3>
+                </div>
+                </div>
+                <button type="button" class=" w-full  mx-auto mt-6 px-5 py-4 rounded-md text-black bg-white text-sm font-medium tracking-wider border-none outline-none cursor-pointer">Davam et</button>
+
+            </div>
+        </div>
+
+    
+        
+        </div>
+
+        </div>
+
+        
+        <!-- diger-yeri -->
+        <div id="diger-yeri" style="display: none;">
+        <div class="flex justify-center items-center gap-20 mt-10">
+        <div class="w-[35%]">
+
+        <ul class="flex items-center gap-5 text-[#7A7D82] w-64 bg-[#0A0B0D0A] p-2 rounded-xl mb-10">
+            <li onclick="deyis1('elektrik')" class="active:bg-white p-2 rounded-xl active:text-black">Elektrik</li>
+            <li onclick="deyis1('hibrid')" class="active:bg-white p-2 rounded-xl active:text-black" >Hibrid</li>
+            <li onclick="deyis1('diger')" class="active:bg-white p-2 rounded-xl active:text-black" >Digər</li>
+        </ul>
+
+        <div class="flex justify-between"> 
+            <p class="text-[#7A7D82]">Avtomobilin qiyməti</p>
+            <p class="text-xl font-medium"><span id="damountvalue">50000 ₼</span></p>
+        </div>
+        <input id="damount" oninput="hesablaD()" class="w-full" type="range" min="300" max="500000" value="50000">
+        <div class="flex justify-between text-[#7A7D82]"> 
+            <p>300 ₼</p>
+            <p>500000 ₼</p>
+        </div>
+
+        <div class="py-10">
+        <div class="flex justify-between"> 
+            <p class="text-[#7A7D82]">İlkin ödəniş faizi</p>
+            <p class="text-xl font-medium"><span id="dpercentvalue">40 %</span></p>
+        </div>
+        <input id="dpercent" oninput="hesablaD()" class="w-full" type="range" min="40" max="90" value="20">
+        <div class="flex justify-between text-[#7A7D82]"> 
+            <p>40 %</p>
+            <p>90 %</p>
+        </div>
+        </div>
+
+        <div class="flex justify-between"> 
+            <p class="text-[#7A7D82]">Kredit müddəti</p>
+            <p class="text-xl font-medium"><span id="dmonthvalue">24 ay</span></p>
+        </div>
+        <input id="dmonth" oninput="hesablaD()" class="w-full" type="range" min="3" max="60" value="24">
+        <div class="flex justify-between text-[#7A7D82]"> 
+            <p>3 ay</p>
+            <p>60 ay</p>
+        </div>
+        </div>
+
+    
+        <div class="card bg-blue-600 border border-gray-200 shadow-md w-full max-w-sm rounded-2xl overflow-hidden mt-4">
+            <div class="p-6">
+                <div class="text-white text-center">
+                    <p class=" mt-2 leading-relaxed p-4 text-xl">Aylıq kredit ödənişi</p>
+                    <h3 class=" text-5xl font-semibold"><span id="dresult">1454.6 ₼</span></h3>
+                </div>
+                <div class="flex items-center  py-6">
+                <div>
+                    <h2 class="text-[#FFFFFFB8]">Kredit məbləği</h2>
+                    <h3 class="text-white text-2xl font-medium"><span id="dresult1">40000 ₼</span></h3>
+                    <h2 class="text-[#FFFFFFB8] py-2">Komissiya (0.5%, min 20 AZN)</h2>
+                    <h3 class="text-white text-2xl font-medium"><span id="dresult2">2000 ₼</span></h3>
+                </div>
+                <div>
+                    <h2 class="text-[#FFFFFFB8]">İllik faiz dərəcəsi</h2>
+                    <h3 class="text-white text-2xl font-medium"><span id="dresult3">15 %</span></h3>
+                    <h2 class="text-[#FFFFFFB8] py-2">Ümumi ödəniş</h2>
+                    <h3 class="text-white text-2xl font-medium"><span id="dresult4">34910.4 ₼</span></h3>
+                </div>
+                </div>
+                <button type="button" class=" w-full  mx-auto mt-6 px-5 py-4 rounded-md text-black bg-white text-sm font-medium tracking-wider border-none outline-none cursor-pointer">Davam et</button>
+
+            </div>
+        </div>
+
+        </div>
+        </div>
+         </div>
+  
+        
+
+
+        <!-- ipoteka yeri -->
+        <div id="ipoteka-yeri" style="display: none;">
+        <div class="flex justify-center items-center gap-20 mt-10">
+        <div class="w-[35%]">
+        <div class="flex justify-between"> 
+            <p class="text-[#7A7D82]">Kredit məbləği</p>
+            <p class="text-xl font-medium"><span id="iamountvalue">100000</span>₼</p>
+        </div>
+        <input id="iamount" oninput="hesablaI()" class="w-full" type="range" min="1" max="500000" value="100000">
+        <div class="flex justify-between text-[#7A7D82]"> 
+            <p>1 ₼</p>
+            <p>500000 ₼</p>
+        </div>
+
+        <div class="py-10">
+        <div class="flex justify-between"> 
+            <p class="text-[#7A7D82]">Müddət</p>
+            <p class="text-xl font-medium"><span id="imonthvalue">12</span>il</p>
+        </div>
+        <input id="imonth" oninput="hesablaI()" class="w-full" type="range" min="1" max="25" value="12">
+        <div class="flex justify-between text-[#7A7D82]"> 
+            <p>1 il</p>
+            <p>25 il</p>
+        </div>
+        </div>
+
+        <h1 class="text-[#FFFFFFB8]">İllik faiz dərəcəsi</h1>
+        <div class="flex items-center gap-4">
+        <button class="faiz-btn secilmis-faiz bg-[#0A0B0D14] flex items-center justify-center rounded-full w-10 h-10">4%</button>
+        <button class="faiz-btn text-black bg-[#0A0B0D14] flex items-center justify-center rounded-full w-10 h-10">7%</button>
+        <button class="faiz-btn text-black bg-[#0A0B0D14] flex items-center justify-center rounded-full w-10 h-10">8%</button>
+        <button class="faiz-btn text-black bg-[#0A0B0D14] flex items-center justify-center rounded-full w-10 h-10">11%</button>
+        <button class="faiz-btn text-black bg-[#0A0B0D14] flex items-center justify-center rounded-full w-10 h-10">12%</button>
+        <button class="faiz-btn text-black bg-[#0A0B0D14] flex items-center justify-center rounded-full w-10 h-10">13%</button>
+        </div>
+        
+        </div>
+
+    
+        <div class="card bg-blue-600 border border-gray-200 shadow-md w-full max-w-sm rounded-2xl overflow-hidden mt-4">
+            <div class="p-6 ">
+                <div class="text-white text-center">
+                    <p class=" mt-2 leading-relaxed p-4 text-xl">Aylıq kredit ödenişi</p>
+                    <h3 class=" text-5xl font-semibold"><span id="iresult">875.53 ₼</span></h3>
+                </div>
+                <div class="flex items-center gap-6 mt-10">
+                <div>
+                    <p class="text-[#FFFFFFB8]">Kredit məbləği</p>
+                    <h3 class="text-3xl font-medium py-2 text-white"><span id="iresult1">100000 ₼</span></h3>
+                </div>
+                <div>
+                    <p class="text-[#FFFFFFB8]">İllik faiz dərəcəsi</p>
+                    <h3 class="text-3xl font-medium py-2 text-white"><span id="iresult2">4 %</span></h3>
+                </div>
+                </div>
+                <button type="button" class=" w-[90%] mx-auto mt-6 px-5 py-2 rounded-md text-black bg-white text-sm font-medium tracking-wider border-none outline-none cursor-pointer">Davam et</button>
+            </div>
+        </div>
+        </div>
+        </div>
+        </main>
+
+    <script src="js/kredit.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/avto.js"></script>
+    <script src="js/ipoteka.js"></script>
+    <script src="js/deposit.js"></script>
+    </body>
+    </html>
